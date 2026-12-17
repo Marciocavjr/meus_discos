@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Artistas para Ouvir | Meus LPs</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="topo">
+        <div class="container">
+
+            <h1>Meus LPs</h1>
+
+            <button
+                type="button"
+                id="btnSair"
+                class="btn-secundario"
+            >
+                Sair da conta
+            </button>
+
+        </div>
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="navegacao">
+        <div class="container">
+
+            <a href="colecao.html">
+                Minha coleção
+            </a>
+
+            <a href="desejos.html">
+                Lista de desejos
+            </a>
+
+            <a href="artistas.html" class="ativo">
+                Artistas para ouvir
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="container conteudo">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="secao-colecao">
+
+            <h2>Artistas para Ouvir</h2>
+
+            <p>
+                Descubra novos sons e organize os artistas que deseja conhecer.
+            </p>
+
+        </section>
+
+        <!-- FORMULÁRIO -->
+        <section class="card formulario-colecao">
+
+            <h2>Adicionar artista</h2>
+
+            <form id="formArtista" autocomplete="off">
+
+                <div class="campo">
+
+                    <label for="artista">Artista ou banda</label>
+
+                    <input
+                        type="text"
+                        id="artista"
+                        name="artista"
+                        required
+                        autocomplete="off"
+                        placeholder="Ex.: Dire Straits"
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="album">Álbum recomendado (opcional)</label>
+
+                    <input
+                        type="text"
+                        id="album"
+                        name="album"
+                        autocomplete="off"
+                        placeholder="Ex.: Brothers in Arms"
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="imagem_url">Imagem da capa (opcional)</label>
+
+                    <input
+                        type="url"
+                        id="imagem_url"
+                        name="imagem_url"
+                        autocomplete="off"
+                        placeholder="Cole aqui a URL da imagem"
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="btnCadastrar"
+                >
+                    Adicionar artista
+                </button>
+
+                <p id="mensagemArtista"></p>
+
+            </form>
+
+        </section>
+
+        <!-- LISTA DE ARTISTAS -->
+        <section class="secao-colecao">
+
+            <h2>Minha lista de artistas</h2>
+
+            <!-- EXPORTAÇÃO -->
+            <button
+                type="button"
+                class="btn btn-secundario"
+                id="btnExportarArtistas"
+                onclick="exportarArtistas()"
+            >
+                Exportar artistas (CSV)
+            </button>
+
+            <div class="campo campo-pesquisa">
+
+                <input
+                    type="search"
+                    id="pesquisaArtistas"
+                    autocomplete="off"
+                    placeholder="Pesquisar artista ou álbum..."
+                >
+
+            </div>
+
+            <div
+                id="listaArtistas"
+                class="catalogo"
+            ></div>
+
+        </section>
+
+    </main>
+
+    <!-- BIBLIOTECAS E SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/js/supabase.js"></script>
+    <script src="../assets/js/exportacao.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/artistas.js"></script>
+
+    <script>
+        protegerPagina();
+    </script>
+
+</body>
+
+</html>

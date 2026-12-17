@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Coleção | Meus LPs</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+    <header class="topo">
+        <div class="container">
+            <div class="logo">
+                <h1>MEUS LPs</h1>
+                <p>Minha coleção musical</p>
+            </div>
+
+            <button
+                class="btn btn-secundario"
+                id="btnSair"
+                type="button"
+            >
+                Sair da conta
+            </button>
+        </div>
+    </header>
+
+    <!-- NAVEGAÇÃO ENTRE AS PÁGINAS -->
+    <nav class="navegacao">
+        <div class="container">
+
+            <a href="colecao.html" class="ativo">
+                Minha coleção
+            </a>
+
+            <a href="desejos.html">
+                Lista de desejos
+            </a>
+
+            <a href="artistas.html">
+                Artistas para ouvir
+            </a>
+
+        </div>
+    </nav>
+
+    <main class="container conteudo">
+
+        <h1>Minha Coleção</h1>
+
+        <p>Cadastre e organize seus discos de vinil.</p>
+
+        <section class="card formulario-colecao">
+
+            <h2>Cadastrar LP</h2>
+
+            <form id="formColecao" autocomplete="off">
+
+                <div class="campo">
+                    <label for="artista">Artista ou banda</label>
+                    <input type="text" id="artista" autocomplete="off" required>
+                </div>
+
+                <div class="campo">
+                    <label for="album">Nome do álbum</label>
+                    <input type="text" id="album" autocomplete="off" required>
+                </div>
+
+                <div class="campo">
+                    <label for="imagem_url">URL da imagem da capa</label>
+                    <input type="url" id="imagem_url" autocomplete="off" required>
+                </div>
+
+                <div class="campo">
+                    <label for="conservacao_lp">
+                        Conservação do LP
+                    </label>
+
+                    <select id="conservacao_lp" required>
+                        <option value="Ruim">Ruim</option>
+                        <option value="Bom" selected>Bom</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="conservacao_capa">
+                        Conservação da capa
+                    </label>
+
+                    <select id="conservacao_capa" required>
+                        <option value="Ruim">Ruim</option>
+                        <option value="Bom" selected>Bom</option>
+                        <option value="Impecável">Impecável</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">Observações</label>
+                    <textarea id="observacoes" rows="4"></textarea>
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-primario"
+                    id="btnCadastrar"
+                >
+                    Cadastrar LP
+                </button>
+
+                <p id="mensagemColecao"></p>
+
+            </form>
+
+        </section>
+
+        <section class="secao-colecao">
+
+            <h2>Meus discos</h2>
+
+            <!-- EXPORTAÇÃO DA COLEÇÃO -->
+            <button
+                type="button"
+                class="btn btn-secundario"
+                id="btnExportarColecao"
+                onclick="exportarColecao()"
+            >
+                Exportar minha coleção (CSV)
+            </button>
+
+            <!-- EXPORTAÇÃO COMPLETA -->
+            <button
+                type="button"
+                class="btn btn-secundario"
+                id="btnExportarTudo"
+                onclick="exportarTudo()"
+            >
+                Exportar todos os dados (CSV)
+            </button>
+
+            <div class="campo-pesquisa">
+                <input
+                    type="search"
+                    id="pesquisaColecao"
+                    autocomplete="off"
+                    placeholder="Pesquisar por artista ou álbum..."
+                >
+            </div>
+
+            <div class="filtros-colecao">
+
+                <div class="campo">
+                    <label for="filtroLP">Conservação do LP</label>
+
+                    <select id="filtroLP">
+                        <option value="">Todas</option>
+                        <option value="Ruim">Ruim</option>
+                        <option value="Bom">Bom</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="filtroCapa">Conservação da capa</label>
+
+                    <select id="filtroCapa">
+                        <option value="">Todas</option>
+                        <option value="Ruim">Ruim</option>
+                        <option value="Bom">Bom</option>
+                        <option value="Impecável">Impecável</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-secundario"
+                    id="btnLimparFiltros"
+                >
+                    Limpar filtros
+                </button>
+
+            </div>
+
+            <div id="listaColecao">
+                <p>Seus discos aparecerão aqui.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/js/supabase.js"></script>
+    <script src="../assets/js/exportacao.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/colecao.js"></script>
+
+    <script>
+        protegerPagina();
+    </script>
+
+</body>
+</html>

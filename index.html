@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus LPs</title>
+</head>
+<body>
+
+    <h1>Meus LPs</h1>
+    <p>Verificando seu acesso...</p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase.js"></script>
+
+    <script>
+        async function iniciarSistema() {
+
+            const { data, error } = await window.supabaseClient
+                .auth.getSession();
+
+            if (error) {
+                console.error("Erro ao verificar acesso:", error);
+                document.body.innerHTML =
+                    "<h1>Não foi possível verificar seu acesso.</h1>";
+                return;
+            }
+
+            if (data.session) {
+                window.location.href = "pages/colecao.html";
+            } else {
+                window.location.href = "pages/login.html";
+            }
+        }
+
+        iniciarSistema();
+    </script>
+
+</body>
+</html>

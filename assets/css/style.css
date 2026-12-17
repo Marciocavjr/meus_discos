@@ -1,0 +1,820 @@
+
+/* =================================
+   MEUS LPs - ESTILO GLOBAL
+   DARK MODE + AZUL VIBRANTE
+================================= */
+
+:root {
+    --cor-fundo: #121212;
+    --cor-fundo-profundo: #000000;
+
+    --cor-card: #181818;
+    --cor-card-hover: #282828;
+
+    --cor-texto: #FFFFFF;
+    --cor-texto-secundario: #B3B3B3;
+    --cor-texto-desabilitado: #6A6A6A;
+
+    --cor-destaque: #1D9BF0;
+    --cor-destaque-hover: #38B2FF;
+    --cor-destaque-pressionado: #1574B8;
+
+    --cor-borda: #2A2A2A;
+
+    --cor-erro: #e57373;
+    --cor-sucesso: #81c784;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =================================
+   ESTRUTURA PRINCIPAL
+================================= */
+
+.container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* CABEÇALHO COM IMAGEM */
+
+.topo {
+    background-color: var(--cor-fundo-profundo);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.08),
+            rgba(0, 0, 0, 0.30)
+        ),
+        url("https://raw.githubusercontent.com/Marciocavjr/img/main/meus_discos_cabecalho.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 220px;
+    padding: 20px 0;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.topo > .container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    min-height: 180px;
+    gap: 20px;
+}
+
+/* OCULTA O TEXTO QUE JÁ EXISTE NA IMAGEM */
+
+.logo {
+    display: none;
+}
+
+.topo h1 {
+    display: none;
+}
+
+.subtitulo {
+    display: none;
+}
+
+/* =================================
+   NAVEGAÇÃO ENTRE AS PÁGINAS
+================================= */
+
+.navegacao {
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 9px 0;
+    margin: 0;
+}
+
+.navegacao > .container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.navegacao a {
+    display: inline-block;
+    padding: 7px 13px;
+    background-color: transparent;
+    color: var(--cor-texto-secundario);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.2s ease,
+                color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.navegacao a:hover {
+    background-color: var(--cor-card-hover);
+    color: var(--cor-texto);
+    border-color: var(--cor-borda);
+}
+
+.navegacao a.ativo {
+    background-color: rgba(29, 155, 240, 0.12);
+    color: var(--cor-destaque);
+    border-color: rgba(29, 155, 240, 0.35);
+}
+
+/* =================================
+   CONTEÚDO
+================================= */
+
+.conteudo {
+    padding-top: 35px;
+    padding-bottom: 50px;
+}
+
+.conteudo > h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.conteudo > p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.secao-colecao {
+    margin-top: 45px;
+}
+
+.secao-colecao:first-child {
+    margin-top: 0;
+}
+
+.secao-colecao > h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.secao-colecao > p {
+    color: var(--cor-texto-secundario);
+}
+
+/* =================================
+   CARDS GERAIS
+================================= */
+
+.card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+/* =================================
+   FORMULÁRIOS
+================================= */
+
+.formulario-colecao {
+    margin-top: 25px;
+}
+
+.formulario-colecao h2 {
+    color: var(--cor-destaque);
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--cor-texto-secundario);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    background-color: var(--cor-fundo-profundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+    padding: 13px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.15);
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--cor-texto-desabilitado);
+}
+
+.campo textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* =================================
+   MENSAGENS
+================================= */
+
+#mensagem,
+#mensagemColecao,
+#mensagemDesejo,
+#mensagemArtista {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--cor-sucesso);
+}
+
+/* =================================
+   PADRÃO GLOBAL DE BOTÕES
+================================= */
+
+.btn,
+button.btn,
+#formColecao button,
+#formDesejo button,
+#formArtista button,
+#listaColecao button,
+#listaDesejos button,
+#listaArtistas button,
+.filtros-colecao button,
+.topo button {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+    border: 1px solid var(--cor-destaque);
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.btn:hover,
+button.btn:hover,
+#formColecao button:hover,
+#formDesejo button:hover,
+#formArtista button:hover,
+#listaColecao button:hover,
+#listaDesejos button:hover,
+#listaArtistas button:hover,
+.filtros-colecao button:hover,
+.topo button:hover {
+    background-color: var(--cor-destaque-hover);
+    border-color: var(--cor-destaque-hover);
+    transform: translateY(-2px);
+}
+
+.btn:active,
+button:active {
+    background-color: var(--cor-destaque-pressionado);
+    border-color: var(--cor-destaque-pressionado);
+    transform: translateY(0);
+}
+
+.btn:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+.btn:disabled,
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =================================
+   BOTÕES SECUNDÁRIOS
+================================= */
+
+.btn-secundario,
+button.btn-secundario,
+.topo button.btn-secundario,
+.filtros-colecao button.btn-secundario,
+#formColecao button.btn-secundario,
+#formDesejo button.btn-secundario,
+#formArtista button.btn-secundario {
+    background-color: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.btn-secundario:hover,
+button.btn-secundario:hover,
+.topo button.btn-secundario:hover,
+.filtros-colecao button.btn-secundario:hover,
+#formColecao button.btn-secundario:hover,
+#formDesejo button.btn-secundario:hover,
+#formArtista button.btn-secundario:hover {
+    background-color: var(--cor-card-hover);
+    border-color: var(--cor-destaque);
+    color: var(--cor-destaque);
+}
+
+/* =================================
+   BOTÕES DOS FORMULÁRIOS
+================================= */
+
+#formColecao button,
+#formDesejo button,
+#formArtista button {
+    margin-top: 5px;
+    margin-right: 8px;
+}
+
+/* =================================
+   BOTÕES DOS CARDS
+================================= */
+
+#listaColecao button,
+#listaDesejos button,
+#listaArtistas button {
+    margin-top: 10px;
+    margin-right: 6px;
+}
+
+/* =================================
+   CATÁLOGO
+================================= */
+
+#listaColecao,
+#listaDesejos,
+#listaArtistas,
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* CARDS INDIVIDUAIS */
+
+#listaColecao .card,
+#listaDesejos .card,
+#listaArtistas .card,
+.catalogo .card {
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 16px;
+    overflow: hidden;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+#listaColecao .card:hover,
+#listaDesejos .card:hover,
+#listaArtistas .card:hover,
+.catalogo .card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cor-destaque);
+    box-shadow: 0 8px 20px rgba(29, 155, 240, 0.10);
+}
+
+/* IMAGENS DOS CARDS */
+
+#listaColecao .card img,
+#listaDesejos .card img,
+#listaArtistas .card img,
+.catalogo .card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+/* TÍTULOS DOS CARDS */
+
+#listaColecao .card h3,
+#listaDesejos .card h3,
+#listaArtistas .card h3,
+.catalogo .card h3 {
+    color: var(--cor-texto);
+    font-size: 18px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* TEXTOS DOS CARDS */
+
+#listaColecao .card p,
+#listaDesejos .card p,
+#listaArtistas .card p,
+.catalogo .card p {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+/* =================================
+   PESQUISA
+================================= */
+
+.campo-pesquisa {
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.campo-pesquisa input {
+    width: 100%;
+    padding: 14px;
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.campo-pesquisa input:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.15);
+}
+
+.campo-pesquisa input::placeholder {
+    color: var(--cor-texto-desabilitado);
+}
+
+/* =================================
+   FILTROS DA COLEÇÃO
+================================= */
+
+.filtros-colecao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filtros-colecao .campo {
+    margin-bottom: 0;
+}
+
+.filtros-colecao select {
+    width: 100%;
+    padding: 12px;
+    background: var(--cor-card);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+}
+
+.filtros-colecao select:focus {
+    outline: none;
+    border-color: var(--cor-destaque);
+}
+
+/* =================================
+   LOGIN
+================================= */
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--cor-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.login-card h1 {
+    color: var(--cor-destaque);
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: var(--cor-texto-secundario);
+    margin-bottom: 28px;
+}
+
+/* CAMPOS DO LOGIN */
+
+.login-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.login-card .form-group label {
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-card .form-group input {
+    width: 100%;
+    padding: 13px;
+    background-color: var(--cor-fundo-profundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.login-card .form-group input::placeholder {
+    color: var(--cor-texto-desabilitado);
+}
+
+.login-card .form-group input:focus {
+    border-color: var(--cor-destaque);
+    box-shadow: 0 0 0 2px rgba(29, 155, 240, 0.15);
+}
+
+/* BOTÃO DO LOGIN */
+
+.login-card #btnLogin {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    background-color: var(--cor-destaque);
+    color: #FFFFFF;
+    border: 1px solid var(--cor-destaque);
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.login-card #btnLogin:hover {
+    background-color: var(--cor-destaque-hover);
+    border-color: var(--cor-destaque-hover);
+    transform: translateY(-2px);
+}
+
+.login-card #btnLogin:active {
+    background-color: var(--cor-destaque-pressionado);
+    border-color: var(--cor-destaque-pressionado);
+    transform: translateY(0);
+}
+
+.login-card #btnLogin:focus-visible {
+    outline: 2px solid var(--cor-destaque);
+    outline-offset: 3px;
+}
+
+/* MENSAGEM DO LOGIN */
+
+.login-card #mensagem {
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+/* =================================
+   RESPONSIVIDADE
+================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .topo {
+        min-height: 170px;
+        background-position: center;
+    }
+
+    .topo > .container {
+        min-height: 130px;
+    }
+
+    .conteudo {
+        padding-top: 30px;
+    }
+
+    .filtros-colecao {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filtros-colecao button {
+        grid-column: 1 / -1;
+    }
+
+    #listaColecao,
+    #listaDesejos,
+    #listaArtistas,
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .topo {
+        min-height: 125px;
+        padding: 12px 0;
+        background-position: center;
+    }
+
+    .topo > .container {
+        min-height: 100px;
+        align-items: flex-start;
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .topo button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .navegacao {
+        padding: 8px 0;
+    }
+
+    .navegacao > .container {
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .navegacao a {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .conteudo {
+        padding-top: 28px;
+        padding-bottom: 35px;
+    }
+
+    .conteudo > h1 {
+        font-size: 25px;
+    }
+
+    .secao-colecao > h2 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .formulario-colecao h2 {
+        font-size: 19px;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+
+    .filtros-colecao {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-colecao button {
+        width: 100%;
+        grid-column: auto;
+    }
+
+    #listaColecao,
+    #listaDesejos,
+    #listaArtistas,
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #listaColecao .card,
+    #listaDesejos .card,
+    #listaArtistas .card,
+    .catalogo .card {
+        padding: 10px;
+    }
+
+    #listaColecao .card h3,
+    #listaDesejos .card h3,
+    #listaArtistas .card h3,
+    .catalogo .card h3 {
+        font-size: 15px;
+    }
+
+    #listaColecao .card p,
+    #listaDesejos .card p,
+    #listaArtistas .card p,
+    .catalogo .card p {
+        font-size: 12px;
+    }
+
+    #listaColecao button,
+    #listaDesejos button,
+    #listaArtistas button {
+        width: 100%;
+        margin-right: 0;
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    #formColecao button,
+    #formDesejo button,
+    #formArtista button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+
+@media (max-width: 360px) {
+
+    #listaColecao,
+    #listaDesejos,
+    #listaArtistas,
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+
+    .navegacao a {
+        padding: 6px 7px;
+        font-size: 11px;
+    }
+}
