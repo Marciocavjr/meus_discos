@@ -1,11 +1,9 @@
 
-/*
-========================================
-MEUS LPs
-Cadastro, listagem, edição, exclusão,
-pesquisa e filtros
-========================================
-*/
+/* ========================================
+   MEUS LPs
+   Cadastro, listagem, edição, exclusão,
+   pesquisa e filtros
+======================================== */
 
 const formColecao = document.getElementById("formColecao");
 const mensagemColecao = document.getElementById("mensagemColecao");
@@ -68,7 +66,7 @@ formColecao.addEventListener("submit", async function(event) {
     const dadosLP = {
         artista,
         album,
-        imagem_url,
+        imagem_url: imagem_url || null,
         conservacao_lp,
         conservacao_capa,
         observacoes: observacoes || null
@@ -146,6 +144,20 @@ formColecao.addEventListener("submit", async function(event) {
 });
 
 // ======================================
+// CRIAR ESPAÇO RESERVADO PARA CAPA
+// ======================================
+
+function criarCapaSemImagem() {
+
+    const placeholder = document.createElement("div");
+
+    placeholder.className = "capa-sem-imagem";
+    placeholder.textContent = "Sem capa";
+
+    return placeholder;
+}
+
+// ======================================
 // CARREGAR E FILTRAR A COLEÇÃO
 // ======================================
 
@@ -215,29 +227,57 @@ async function carregarColecao() {
             const card = document.createElement("article");
             card.className = "card";
 
-            const imagem = document.createElement("img");
-            imagem.src = lp.imagem_url;
-            imagem.alt = "Capa do álbum " + lp.album;
+            // IMAGEM DA CAPA
 
-            const titulo = document.createElement("h3");
+            let imagem;
+
+            if (lp.imagem_url) {
+
+                imagem = document.createElement("img");
+
+                imagem.src = lp.imagem_url;
+                imagem.alt = "Capa do álbum " + lp.album;
+
+                imagem.onerror = function() {
+                    imagem.replaceWith(criarCapaSemImagem());
+                };
+
+            } else {
+
+                imagem = criarCapaSemImagem();
+            }
+
+            // ARTISTA EM DESTAQUE
+
+            const artista = document.createElement("h3");
+            artista.className = "card-artista";
+            artista.textContent = lp.artista;
+
+            // NOME DO ÁLBUM
+
+            const titulo = document.createElement("p");
+            titulo.className = "card-album";
             titulo.textContent = lp.album;
 
-            const artista = document.createElement("p");
-            artista.textContent = lp.artista;
+            // CONSERVAÇÃO DO LP
 
             const conservacaoLP = document.createElement("p");
             conservacaoLP.textContent =
                 "Conservação do LP: " + lp.conservacao_lp;
+
+            // CONSERVAÇÃO DA CAPA
 
             const conservacaoCapa = document.createElement("p");
             conservacaoCapa.textContent =
                 "Conservação da capa: " + lp.conservacao_capa;
 
             card.appendChild(imagem);
-            card.appendChild(titulo);
             card.appendChild(artista);
+            card.appendChild(titulo);
             card.appendChild(conservacaoLP);
             card.appendChild(conservacaoCapa);
+
+            // OBSERVAÇÕES
 
             if (lp.observacoes) {
 
@@ -249,6 +289,8 @@ async function carregarColecao() {
                 card.appendChild(observacoes);
             }
 
+            // BOTÃO EDITAR
+
             const btnEditar = document.createElement("button");
 
             btnEditar.textContent = "Editar";
@@ -259,6 +301,8 @@ async function carregarColecao() {
             });
 
             card.appendChild(btnEditar);
+
+            // BOTÃO EXCLUIR
 
             const btnExcluir = document.createElement("button");
 
@@ -293,7 +337,7 @@ function editarLP(lp) {
 
     document.getElementById("artista").value = lp.artista;
     document.getElementById("album").value = lp.album;
-    document.getElementById("imagem_url").value = lp.imagem_url;
+    document.getElementById("imagem_url").value = lp.imagem_url || "";
 
     document.getElementById("conservacao_lp").value =
         lp.conservacao_lp;

@@ -192,7 +192,7 @@ function exibirArtistas() {
         const card = document.createElement("article");
         card.className = "card";
 
-        // IMAGEM OPCIONAL
+        // IMAGEM OU ESPAÇO RESERVADO
 
         if (item.imagem_url) {
 
@@ -215,20 +215,52 @@ function exibirArtistas() {
             };
 
             card.appendChild(imagem);
+
+        } else {
+
+            const semImagem = document.createElement("div");
+
+            semImagem.textContent = "Sem capa";
+
+            semImagem.style.width = "100%";
+            semImagem.style.maxWidth = "220px";
+            semImagem.style.aspectRatio = "1 / 1";
+            semImagem.style.backgroundColor = "#282828";
+            semImagem.style.color = "#B3B3B3";
+            semImagem.style.display = "flex";
+            semImagem.style.alignItems = "center";
+            semImagem.style.justifyContent = "center";
+            semImagem.style.borderRadius = "8px";
+
+            card.appendChild(semImagem);
+
         }
 
         // NOME DO ARTISTA
 
         const titulo = document.createElement("h3");
+
         titulo.textContent = item.artista;
+        titulo.style.fontSize = "18px";
+        titulo.style.fontWeight = "bold";
+        titulo.style.marginBottom = "6px";
 
-        // ÁLBUM
+        card.appendChild(titulo);
 
-        const album = document.createElement("p");
+        // ÁLBUM (SOMENTE SE INFORMADO)
 
-        album.textContent = item.album
-            ? "Álbum: " + item.album
-            : "Nenhum álbum indicado.";
+        if (item.album) {
+
+            const album = document.createElement("p");
+
+            album.textContent = "Álbum: " + item.album;
+            album.style.fontSize = "14px";
+            album.style.color = "#B3B3B3";
+            album.style.marginTop = "0";
+
+            card.appendChild(album);
+
+        }
 
         // BOTÃO EDITAR
 
@@ -252,8 +284,6 @@ function exibirArtistas() {
             excluirArtista(item.id);
         });
 
-        card.appendChild(titulo);
-        card.appendChild(album);
         card.appendChild(botaoEditar);
         card.appendChild(botaoExcluir);
 

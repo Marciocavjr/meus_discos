@@ -22,6 +22,7 @@ let desejos = [];
 // =====================================
 
 formDesejo.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const artista = document.getElementById("artista").value.trim();
@@ -32,6 +33,7 @@ formDesejo.addEventListener("submit", async function(event) {
     btnCadastrar.disabled = true;
 
     try {
+
         // Identifica o usuário conectado
         const { data: sessao, error: erroSessao } =
             await window.supabaseClient.auth.getSession();
@@ -52,7 +54,7 @@ formDesejo.addEventListener("submit", async function(event) {
                     user_id: user_id,
                     artista: artista,
                     album: album,
-                    imagem_url: imagem_url
+                    imagem_url: imagem_url || null
                 }
             ]);
 
@@ -65,12 +67,16 @@ formDesejo.addEventListener("submit", async function(event) {
         await carregarDesejos();
 
     } catch (error) {
+
         console.error("Erro ao cadastrar desejo:", error);
 
         mensagemDesejo.textContent =
             "Não foi possível adicionar o álbum. Tente novamente.";
+
     } finally {
+
         btnCadastrar.disabled = false;
+
     }
 });
 
@@ -83,6 +89,7 @@ async function carregarDesejos() {
     listaDesejos.textContent = "Carregando álbuns...";
 
     try {
+
         const { data, error } = await window.supabaseClient
             .from("lista_desejos")
             .select("*")
@@ -95,10 +102,12 @@ async function carregarDesejos() {
         exibirDesejos();
 
     } catch (error) {
+
         console.error("Erro ao carregar desejos:", error);
 
         listaDesejos.textContent =
             "Não foi possível carregar sua lista de desejos.";
+
     }
 }
 
@@ -139,39 +148,101 @@ function exibirDesejos() {
         const card = document.createElement("article");
         card.className = "card";
 
-        const imagem = document.createElement("img");
-        imagem.src = desejo.imagem_url;
-        imagem.alt = "Capa do álbum " + desejo.album;
-        imagem.style.width = "100%";
-        imagem.style.maxWidth = "220px";
-        imagem.style.aspectRatio = "1 / 1";
-        imagem.style.objectFit = "cover";
+        // IMAGEM OU ESPAÇO RESERVADO
+        const imagemContainer = document.createElement("div");
 
-        imagem.onerror = function() {
-            imagem.alt = "Não foi possível carregar a capa.";
-        };
+        imagemContainer.style.width = "100%";
+        imagemContainer.style.maxWidth = "220px";
+        imagemContainer.style.aspectRatio = "1 / 1";
+        imagemContainer.style.margin = "0 auto 15px";
+        imagemContainer.style.borderRadius = "8px";
+        imagemContainer.style.overflow = "hidden";
+        imagemContainer.style.backgroundColor = "#282828";
+        imagemContainer.style.display = "flex";
+        imagemContainer.style.alignItems = "center";
+        imagemContainer.style.justifyContent = "center";
 
-        const titulo = document.createElement("h3");
-        titulo.textContent = desejo.album;
+        if (desejo.imagem_url) {
 
-        const artista = document.createElement("p");
+            const imagem = document.createElement("img");
+
+            imagem.src = desejo.imagem_url;
+            imagem.alt = "Capa do álbum " + desejo.album;
+
+            imagem.style.width = "100%";
+            imagem.style.height = "100%";
+            imagem.style.objectFit = "cover";
+
+            imagem.onerror = function() {
+
+                imagem.remove();
+
+                const texto = document.createElement("span");
+                texto.textContent = "Capa indisponível";
+
+                texto.style.color = "#B3B3B3";
+                texto.style.fontSize = "13px";
+
+                imagemContainer.appendChild(texto);
+
+            };
+
+            imagemContainer.appendChild(imagem);
+
+        } else {
+
+            const texto = document.createElement("span");
+
+            texto.textContent = "Sem capa";
+
+            texto.style.color = "#B3B3B3";
+            texto.style.fontSize = "14px";
+
+            imagemContainer.appendChild(texto);
+
+        }
+
+        // NOME DO ARTISTA EM DESTAQUE
+        const artista = document.createElement("h3");
+
         artista.textContent = desejo.artista;
 
+        artista.style.fontSize = "18px";
+        artista.style.fontWeight = "700";
+        artista.style.marginBottom = "5px";
+
+        // NOME DO ÁLBUM
+        const titulo = document.createElement("p");
+
+        titulo.textContent = desejo.album;
+
+        titulo.style.fontSize = "14px";
+        titulo.style.color = "#B3B3B3";
+        titulo.style.marginTop = "0";
+
+        // BOTÃO EXCLUIR
         const botaoExcluir = document.createElement("button");
+
         botaoExcluir.type = "button";
         botaoExcluir.textContent = "Excluir";
+        botaoExcluir.className = "btn btn-secundario";
+
         botaoExcluir.addEventListener("click", function() {
+
             excluirDesejo(desejo.id);
+
         });
 
-        card.appendChild(imagem);
-        card.appendChild(titulo);
+        // MONTAGEM DO CARD
+        card.appendChild(imagemContainer);
         card.appendChild(artista);
+        card.appendChild(titulo);
         card.appendChild(botaoExcluir);
 
         listaDesejos.appendChild(card);
 
     });
+
 }
 
 // =====================================
@@ -179,7 +250,9 @@ function exibirDesejos() {
 // =====================================
 
 pesquisaDesejos.addEventListener("input", function() {
+
     exibirDesejos();
+
 });
 
 // =====================================
@@ -212,6 +285,7 @@ async function excluirDesejo(id) {
         alert("Não foi possível excluir o álbum.");
 
     }
+
 }
 
 // =====================================
